@@ -1,0 +1,224 @@
+# ============================================================================
+# STACK OPTIMIZADO PARA MACBOOK AIR M3 16GB RAM (Enero 2026)
+# ============================================================================
+
+# --- Core y Orquestación ---
+# Framework base para el agente y gestión de flujo
+langchain>=0.3.15,<0.4.0
+langchain-community>=0.3.15,<0.4.0
+langchain-core>=0.3.15,<0.4.0
+
+# Integración nativa con Ollama (Cliente LLM ligero y eficiente)
+langchain-ollama>=0.2.0,<0.3.0
+
+# Protocolo MCP (Para conectar herramientas de forma modular)
+mcp>=1.0.2,<2.0.0
+fastmcp>=0.4.0,<0.5.0
+
+# --- Inteligencia Artificial Local (Inferencia Optimizada) ---
+# Cliente de Ollama para Python (optimizado para Apple Silicon)
+ollama>=0.4.1,<0.5.0
+
+# Base de datos vectorial ligera (RAG) con optimizaciones M3
+chromadb>=0.5.20,<0.6.0
+
+# Embeddings eficientes (CPU/MPS friendly) - Versión optimizada
+sentence-transformers>=3.3.1,<4.0.0
+
+# ONNX Runtime para inferencia ultra-rápida en embeddings (opcional pero recomendado)
+onnxruntime>=1.19.0,<2.0.0
+
+# --- Generación de Imágenes (Optimizado para Apple Silicon M3) ---
+# PyTorch 2.6+ con soporte MPS mejorado para M3
+# IMPORTANTE: PyTorch 2.5.x no existe, salta de 2.4.x a 2.6.0
+torch>=2.6.0,<3.0.0
+torchvision>=0.21.0,<1.0.0
+torchaudio>=2.6.0,<3.0.0  # Audio processing optimizado para M3
+
+# Librerías de difusión de Hugging Face (última generación)
+diffusers>=0.32.1,<0.33.0
+transformers>=4.47.1,<5.0.0
+accelerate>=1.0.0,<2.0.0  # Nota: accelerate saltó de 0.34.x a 1.0.0
+
+# Optimización de atención para generación eficiente (M3 compatible)
+# xformers>=0.0.28.post2,<0.1.0  # Descomenta si necesitas máxima optimización
+
+# Tokenizers rápidos (Rust-based, muy eficiente en M3)
+tokenizers>=0.21.0,<0.22.0
+
+# Formatos de archivos seguros y eficientes
+safetensors>=0.4.5,<0.5.0
+
+# Utilidades de imagen con optimizaciones
+pillow>=11.0.0,<12.0.0
+pillow-heif>=0.20.0,<0.21.0  # Soporte HEIF nativo de macOS
+
+# --- Backend y Utilidades ---
+# Framework API rápido (optimizado con extensiones C)
+fastapi>=0.115.6,<0.116.0
+uvicorn[standard]>=0.34.0,<0.35.0  # Con httptools y uvloop
+pydantic>=2.10.3,<3.0.0
+pydantic-settings>=2.7.0,<3.0.0  # Para mejor gestión de configuración
+
+# Cliente HTTP de alto rendimiento
+httpx>=0.28.1,<0.29.0
+aiofiles>=24.1.0,<25.0.0  # I/O asíncrono para mejor rendimiento
+
+# Gestión de entorno y configuración
+python-dotenv>=1.0.1,<2.0.0
+pyyaml>=6.0.2,<7.0.0
+
+# --- Optimizaciones Específicas para M3 16GB RAM ---
+# Monitoreo de memoria y recursos
+psutil>=6.1.1,<7.0.0
+
+# Compresión y caché eficiente
+lz4>=4.3.3,<5.0.0  # Compresión ultra-rápida
+diskcache>=5.6.3,<6.0.0  # Caché en disco optimizado
+
+# Logging estructurado y eficiente
+loguru>=0.7.3,<0.8.0
+
+# --- MongoDB Atlas (Base de datos para ejemplos y métricas) ---
+# Motor asíncrono para MongoDB (recomendado para FastAPI/async)
+motor>=3.6.0,<4.0.0
+# Cliente síncrono de MongoDB (para scripts y CLI)
+pymongo>=4.10.0,<5.0.0
+# Validación de ObjectId y utilidades
+pymongo[srv]>=4.10.0,<5.0.0
+
+# --- MongoDB (Base de datos para ejemplos y métricas) ---
+# Motor: cliente async de MongoDB (ideal para FastAPI y async/await)
+motor>=3.6.0,<4.0.0
+# PyMongo: cliente sync de MongoDB (usado por motor internamente)
+pymongo>=4.10.0,<5.0.0
+# Beanie: ODM async para MongoDB (opcional, para modelos tipo ORM)
+beanie>=1.27.0,<2.0.0
+
+# Validación y serialización rápida
+orjson>=3.10.12,<4.0.0  # JSON parser en Rust (10x más rápido)
+
+# Utilidades de concurrencia
+asyncio-atexit>=1.0.1,<2.0.0
+
+
+# ============================================================================
+# GUÍA DE USO OPTIMIZADO PARA MACBOOK AIR M3 16GB
+# ============================================================================
+
+# --- MODELOS LLM RECOMENDADOS (OLLAMA) ---
+# ✅ Óptimos para 16GB:
+#    • llama3.2:3b (3GB) - Ultra rápido, respuestas inmediatas
+#    • llama3.2:7b (4.7GB) - Balance perfecto velocidad/calidad
+#    • mistral:7b (4.1GB) - Excelente para tareas generales
+#    • phi3:3.8b (2.3GB) - Muy eficiente para código
+#    • gemma2:9b (5.5GB) - Último de Google, muy capaz
+#
+# ⚠️  Con precaución:
+#    • llama3.1:70b-q4 (40GB) - Solo si no usas nada más
+#    • mixtral:8x7b-q4 (26GB) - Swap intensivo, no recomendado
+#
+# Comando para descargar: ollama pull <modelo>
+
+# --- MODELOS DE GENERACIÓN DE IMÁGENES ---
+# ✅ Funcionan perfectamente:
+#    • runwayml/stable-diffusion-v1-5 (~4GB VRAM)
+#    • stabilityai/stable-diffusion-2-1 (~5GB VRAM)
+#    • CompVis/stable-diffusion-v1-4 (~4GB VRAM)
+#
+# ✅ Con optimizaciones (cpu_offload):
+#    • stabilityai/stable-diffusion-xl-base-1.0 (~7GB)
+#    • use: pipe.enable_model_cpu_offload()
+#
+# ⚠️  Requiere quantización o optimizaciones avanzadas:
+#    • black-forest-labs/FLUX.1-dev (~24GB)
+#    • black-forest-labs/FLUX.1-schnell (~24GB)
+
+# --- CONFIGURACIÓN ÓPTIMA DE MEMORIA ---
+# Uso estimado por componente:
+#   Sistema macOS:           ~3-4GB
+#   Ollama (7B):            ~5-7GB  (depende del contexto)
+#   ChromaDB (100K docs):    ~1-2GB
+#   Stable Diffusion 1.5:    ~4-6GB  (durante generación)
+#   Stable Diffusion XL:     ~7-10GB (con offload)
+#   Buffer/Cache:            ~2GB
+
+# --- MEJORES PRÁCTICAS PARA 16GB ---
+# 1. No ejecutar LLM grande + generación de imágenes simultáneamente
+# 2. Usar modelos cuantizados (Q4, Q5) para LLMs grandes
+# 3. Activar enable_model_cpu_offload() para SDXL
+# 4. Cerrar apps pesadas (Chrome, etc.) durante inferencia
+# 5. Usar attention_slicing para reducir uso de memoria:
+#    pipe.enable_attention_slicing("auto")
+# 6. Monitorear con: python -c "import psutil; print(psutil.virtual_memory())"
+
+# --- OPTIMIZACIONES DE CÓDIGO ---
+# Para PyTorch con MPS (Metal Performance Shaders):
+#   import torch
+#   device = "mps" if torch.backends.mps.is_available() else "cpu"
+#   # Usar device en todos los modelos
+
+# Para liberar memoria entre generaciones:
+#   import torch
+#   torch.mps.empty_cache()  # Libera caché de MPS
+#   import gc
+#   gc.collect()  # Garbage collection
+
+# Para optimizar ChromaDB:
+#   collection = client.create_collection(
+#       name="docs",
+#       metadata={"hnsw:space": "cosine", "hnsw:M": 16}  # Reduce memoria
+#   )
+
+# --- INSTALACIÓN Y ACTUALIZACIÓN ---
+# Instalación limpia:
+#   pip install -r requirements.txt
+#
+# Actualización (mantener compatibilidad):
+#   pip install -r requirements.txt --upgrade
+#
+# Instalación con caché limpio (si hay problemas):
+#   pip install -r requirements.txt --no-cache-dir --force-reinstall
+#
+# Verificar versiones instaladas:
+#   pip list | grep -E "torch|transformers|diffusers|langchain"
+
+# --- TROUBLESHOOTING ---
+# Si PyTorch no detecta MPS:
+#   pip uninstall torch torchvision torchaudio
+#   pip install torch>=2.6.0 torchvision>=0.21.0 torchaudio>=2.6.0
+#
+# NOTA: PyTorch 2.5.x NO EXISTE en pip. Las versiones disponibles son:
+#   2.4.1 (antigua) -> 2.6.0, 2.7.0, 2.7.1, 2.8.0, 2.9.0, 2.9.1 (actuales)
+#   Recomendado para M3: 2.6.0+ (mejor soporte MPS)
+#
+# Si hay problemas con xformers en M3:
+#   # Comentar la línea de xformers y usar attention_slicing
+#   pip uninstall xformers
+#
+# Para reducir uso de memoria en Transformers:
+#   model = AutoModel.from_pretrained(
+#       "model_name",
+#       torch_dtype=torch.float16,  # Usa half precision
+#       low_cpu_mem_usage=True
+#   )
+
+# ============================================================================
+# COMANDOS ÚTILES
+# ============================================================================
+# Ver memoria disponible:
+#   sysctl hw.memsize
+#   vm_stat
+#
+# Monitorear en tiempo real:
+#   python -c "import psutil; print(f'RAM: {psutil.virtual_memory().percent}%')"
+#
+# Ver modelos de Ollama instalados:
+#   ollama list
+#
+# Eliminar modelo de Ollama:
+#   ollama rm <modelo>
+#
+# Ver uso de GPU/MPS:
+#   sudo powermetrics --samplers gpu_power -i 1000 -n 1
+
