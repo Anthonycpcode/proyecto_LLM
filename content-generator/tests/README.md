@@ -1,5 +1,33 @@
-# Tests del Content Generator
-## Guía Completa de Testing
+# 🧪 Tests del Content Generator
+
+<div align="center">
+
+![Pytest](https://img.shields.io/badge/Pytest-9.0+-0A9EDC?style=flat-square&logo=pytest)
+![Coverage](https://img.shields.io/badge/Coverage-90%25+-success?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-196_passing-brightgreen?style=flat-square)
+
+**Suite completa de tests para verificar el funcionamiento del sistema**
+
+</div>
+
+---
+
+## 📖 ¿Por qué son importantes los tests?
+
+```
+                    SIN TESTS                           CON TESTS
+                    
+    😰 "¿Funcionará en producción?"         ✅ "Los 196 tests pasan"
+    😨 "¿Rompí algo al cambiar X?"          ✅ "El test me avisó del error"
+    😱 "¿Cómo se usa esta función?"         ✅ "El test me muestra un ejemplo"
+```
+
+| Beneficio | Descripción |
+|-----------|-------------|
+| **🛡️ Confiabilidad** | Detectan errores antes de llegar a producción |
+| **🔄 Refactoring seguro** | Cambia código sin miedo a romper cosas |
+| **📚 Documentación viva** | Los tests muestran cómo usar cada componente |
+| **🐛 Regresiones** | Evitan que bugs corregidos vuelvan a aparecer |
 
 ---
 
