@@ -1,4 +1,4 @@
-# 🚀 Content Generator - Sistema de Generación de Contenido con IA
+# 🚀 Content Generator - Sistema de Generación de Contenido
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-blue.svg" alt="Python">
