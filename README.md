@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Apple_Silicon-M3_Optimized-black.svg" alt="M3">
 </p>
 
-Sistema inteligente de generación de contenido para redes sociales, optimizado para **MacBook Air M3 con 16GB RAM**. Utiliza agentes de IA locales (Ollama), base de datos vectorial (ChromaDB) y MongoDB Atlas para crear posts multilingües de alta calidad.
+Sistema inteligente de generación de contenido para redes sociales, optimizado para **macOS**. Utiliza agentes de IA locales (Ollama), base de datos vectorial (ChromaDB) y MongoDB Atlas para crear posts multilingües de alta calidad.
 
 ---
 
